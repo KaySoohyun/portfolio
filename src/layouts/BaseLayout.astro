@@ -1,0 +1,65 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/Nav.astro';
+import Sidebar from '../components/Sidebar.astro';
+import CardsDock from '../components/CardsDock.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  position?: number;
+  slideDown?: boolean;
+}
+const {
+  title = 'Julieta Wiesztort — Developer • Creator • Problem Solver',
+  description = 'Portafolio de Julieta Wiesztort, desarrolladora web.',
+  position = 0,
+  slideDown = false,
+} = Astro.props;
+---
+
+<script is:inline>
+  document.addEventListener('astro:before-preparation', (event) => {
+    const current = document.querySelector('main')?.dataset.position;
+    const next = event.newDocument?.querySelector('main')?.dataset.position;
+    if (current === undefined || next === undefined) return;
+    const slideDown = event.newDocument?.querySelector('main')?.hasAttribute('data-slide-down');
+    document.documentElement.dataset.slide = slideDown
+      ? 'down'
+      : Number(next) >= Number(current)
+        ? 'right'
+        : 'left';
+  });
+  document.addEventListener('astro:before-swap', (event) => {
+    const dir = document.documentElement.dataset.slide;
+    if (dir && event.newDocument) event.newDocument.documentElement.dataset.slide = dir;
+  });
+  document.addEventListener('astro:after-swap', () => {
+    delete document.documentElement.dataset.slide;
+  });
+</script>
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <Nav />
+    <Sidebar />
+    <main data-position={position} data-slide-down={slideDown || undefined}>
+      <slot />
+    </main>
+    <CardsDock />
+  </body>
+</html>

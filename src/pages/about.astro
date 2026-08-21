@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const highlights = [
+  {
+    emoji: "🎓",
+    text: "Autodidacta: aprendí con proyectos reales y mucha práctica.",
+  },
+  {
+    emoji: "🧁",
+    text: "Me encanta el detalle: tipografía, color y accesibilidad.",
+  },
+  { emoji: "🐱", text: "Dev Cat mom: programo acompañada de mi gata." },
+  {
+    emoji: "🌱",
+    text: "Aprendizaje continuo: siempre sumando conocimiento.",
+  },
+];
+---
+
+<BaseLayout title="Sobre Mí — Julieta Wiesztort" position={1}>
+  <div class="page">
+    <a href="/" class="back-link">← Volver</a>
+    <header class="page-header">
+      <h1 class="page-title">Sobre <span class="pink">Mí</span></h1>
+      <p class="page-sub">
+        Un poco de mi historia, cómo trabajo y qué me motiva.
+      </p>
+    </header>
+
+    <div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            ¡Hola! Soy Julieta, desarrolladora frontend con más de 7 años de
+            experiencia diseñando e implementando aplicaciones web y móviles. Me
+            apasiona construir sitios modernos, responsivos y centrados en las
+            personas, cuidando que cada proyecto no solo se vea bien, sino que
+            funcione rápido y sea fácil de usar. Trabajo tanto en la creación de
+            soluciones desde cero como en el mantenimiento y mejora de
+            aplicaciones existentes, combinando frontends modernos con backends
+            robustos para entregar software accesible, escalable y de alto
+            valor.
+          </p>
+          <p>
+            Mi enfoque integra usabilidad, diseño inclusivo y arquitectura
+            basada en buenas prácticas, apoyándome en metodologías ágiles para
+            favorecer la colaboración y la calidad del producto. Tener
+            experiencia en distintas ramas de la programación me permite abordar
+            los problemas desde múltiples perspectivas y proponer soluciones
+            creativas y eficientes, siempre poniendo al cliente en el centro y
+            buscando que los resultados superen sus expectativas.
+          </p>
+          <p>
+            Disfruto trabajar en equipo dentro de ambientes amigables,
+            participativos y de aprendizaje constante. Creo que el mejor
+            software se construye cuando hay comunicación abierta, curiosidad y
+            compromiso compartido, y me esfuerzo cada día por aportar esa
+            energía tanto en el desarrollo como en la propuesta de soluciones.
+          </p>
+        </div>
+        <div class="about-video">
+          <video muted autoplay playsinline loop transition:persist>
+            <source src="/animated-cat.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+      <ul class="about-list">
+        {
+          highlights.map((h) => (
+            <li>
+              <span>{h.emoji}</span>
+              {h.text}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

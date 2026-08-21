@@ -1,0 +1,19 @@
+---
+const cards = [
+  { icon: '🙋‍♀️', iconClass: 'icon-1', title: 'Sobre Mí', href: '/about' },
+  { icon: '💻', iconClass: 'icon-2', title: 'Habilidades', href: '/skills' },
+  { icon: '🧑‍💻', iconClass: 'icon-3', title: 'Experiencia', href: '/experience' },
+  { icon: '💡', iconClass: 'icon-4', title: 'Proyectos', href: '/projects' },
+  { icon: '💌', iconClass: 'icon-5', title: 'Contacto', href: '/contact' },
+];
+---
+
+<div class="cards-dock" transition:persist="cards">
+  {cards.map((c) => (
+    <a class="card" href={c.href}>
+      <div class={`card-icon ${c.iconClass}`}>{c.icon}</div>
+      <h3>{c.title}</h3>
+      <span class="card-arrow">⤷</span>
+    </a>
+  ))}
+</div>

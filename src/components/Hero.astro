@@ -1,0 +1,21 @@
+---
+const { image = '/cat.png' } = Astro.props;
+---
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="hello">Hola, soy 👋</span>
+    <h1 class="hero-name"><span class="pink">Julieta</span><br /><span class="dark">Wiesztort</span> <span style="color:#f7a8c4;">❀</span></h1>
+    <span class="tagline">Desarrollo • Creación • Solución de Problemas</span>
+    <p class="desc">
+      Construyo sitios web modernos, responsivos y amigables para usuarios que ayudan a las marcas a crecer y hacer una diferencia.
+    </p>
+    <div class="hero-actions">
+      <a href="/experience" class="btn-primary">Ver Mi Trabajo →</a>
+      <a href="#" class="btn-outline">Descargar CV ⭳</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src={image} alt="A cute cat programming" />
+  </div>
+</section>

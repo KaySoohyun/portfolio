@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const experience = await getCollection("experience");
+  return experience.map((item) => ({
+    params: { slug: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+---
+
+<BaseLayout title={`${item.data.title} — Julieta Wiesztort`} position={3} slideDown>
+  <div class="page">
+    <a href="/experience" class="back-link">← Experiencia</a>
+    <header class="article-hero">
+      <h1 class="page-title">{item.data.title}</h1>
+      <div class="article-meta">
+        <span class="date">
+          {item.data.initDate.toLocaleDateString("es-AR", {
+            year: "numeric",
+            month: "short",
+          })}{" "}
+          —{" "}
+          {item.data.endDate
+            ? item.data.endDate.toLocaleDateString("es-AR", {
+                year: "numeric",
+                month: "short",
+              })
+            : "Presente"}
+        </span>
+        {item.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    </header>
+    <article class="post-content">
+      <Content />
+    </article>
+    {
+      item.data.link && (
+        <p style="margin-top:24px;">
+          <a
+            class="btn-primary"
+            href={item.data.link}
+            target="_blank"
+            rel="noopener"
+          >
+            Ver proyecto ↗
+          </a>
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>

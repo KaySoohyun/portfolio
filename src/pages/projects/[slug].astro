@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${project.data.title} — Julieta Wiesztort`} position={4}>
+  <div class="page">
+    <a href="/projects" class="back-link">← Proyectos</a>
+    <header class="article-hero">
+      <h1 class="page-title">{project.data.title}</h1>
+      <div class="article-meta">
+        <span class="date">
+          {
+            project.data.pubDate.toLocaleDateString("es-AR", {
+              year: "numeric",
+              month: "long",
+            })
+          }
+        </span>
+        {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    </header>
+    <article class="post-content">
+      <Content />
+    </article>
+    <p style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+      {
+        project.data.link && (
+          <a
+            class="btn-primary"
+            href={project.data.link}
+            target="_blank"
+            rel="noopener"
+          >
+            Ver proyecto ↗
+          </a>
+        )
+      }
+      {
+        project.data.repo && (
+          <a
+            class="btn-outline"
+            href={project.data.repo}
+            target="_blank"
+            rel="noopener"
+          >
+            Código fuente ↗
+          </a>
+        )
+      }
+    </p>
+  </div>
+</BaseLayout>

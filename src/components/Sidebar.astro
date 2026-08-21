@@ -1,0 +1,13 @@
+---
+const links = [
+  { href: 'https://github.com/KaySoohyun', title: 'GitHub', icon: '🐙' },
+  { href: 'https://www.linkedin.com/in/julieta-raw', title: 'LinkedIn', icon: 'in' },
+  { href: 'mailto:julieta.raw@gmail.com', title: 'Email', icon: '✉️' },
+];
+---
+
+<div class="sidebar">
+  {links.map((l) => (
+    <a href={l.href} title={l.title} target="_blank" rel="noopener">{l.icon}</a>
+  ))}
+</div>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { skillGroups } from '../data/skills';
+---
+
+<BaseLayout title="Habilidades — Julieta Wiesztort" position={2}>
+  <div class="page">
+    <a href="/" class="back-link">← Volver</a>
+    <header class="page-header">
+      <h1 class="page-title">Habi<span class="pink">lidades</span></h1>
+      <p class="page-sub">Lenguajes, frameworks y herramientas con las que trabajo día a día.</p>
+    </header>
+
+    <div class="skills-grid">
+      {skillGroups.map((group) => (
+        <div class="skill-group">
+          <h2>{group.emoji} {group.title}</h2>
+          <div class="chips">
+            {group.skills.map((skill) => (
+              <span class="chip">{skill}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

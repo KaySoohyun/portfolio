@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title="Proyectos — Julieta Wiesztort" position={4}>
+  <div class="page">
+    <a href="/" class="back-link">← Volver</a>
+    <header class="page-header">
+      <h1 class="page-title">Pro<span class="pink">yectos</span></h1>
+      <p class="page-sub">Proyectos personales y experimentos que construyo por gusto.</p>
+    </header>
+
+    <div class="grid-cards">
+      {projects.map((project) => (
+        <a class="item-card" href={`/projects/${project.id}/`}>
+          <div class="item-emoji">{project.data.emoji}</div>
+          <h3>{project.data.title}</h3>
+          <p>{project.data.description}</p>
+          <div class="item-meta">
+            <span class="date">
+              {project.data.pubDate.toLocaleDateString("es-AR", {
+                year: "numeric",
+                month: "short",
+              })}
+            </span>
+            {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
