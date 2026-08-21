@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -16,7 +17,9 @@ const { Content } = await render(project);
 
 <BaseLayout title={`${project.data.title} — Julieta Wiesztort`} position={4}>
   <div class="page">
-    <a href="/projects" class="back-link">← Proyectos</a>
+    <a href="/projects" class="back-link"
+      ><Icon name="streamline-freehand:keyboard-arrow-return" size="1.5em" /> Proyectos</a
+    >
     <header class="article-hero">
       <h1 class="page-title">{project.data.title}</h1>
       <div class="article-meta">

@@ -1,41 +1,57 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
 
 const channels = [
-  { href: 'mailto:julieta.raw@gmail.com', label: 'julieta.raw@gmail.com', icon: '✉️' },
-  { href: 'https://github.com/KaySoohyun', label: 'GitHub', icon: '🐙' },
-  { href: 'https://www.linkedin.com/in/julieta-raw', label: 'LinkedIn', icon: 'in' },
+  {
+    href: "mailto:julieta.raw@gmail.com",
+    label: "julieta.raw@gmail.com",
+    icon: "streamline-freehand:envelope-paper-document",
+  },
+  { href: "https://github.com/KaySoohyun", label: "GitHub", icon: "streamline-logos:github-logo-2-solid" },
+  {
+    href: "https://www.linkedin.com/in/julieta-raw",
+    label: "LinkedIn",
+    icon: "streamline-logos:linkedin-logo-solid",
+  },
 ];
 ---
 
 <BaseLayout title="Contacto — Julieta Wiesztort" position={6}>
   <div class="page">
-    <a href="/" class="back-link">← Volver</a>
+    <a href="/" class="back-link"
+      ><Icon name="streamline-freehand:keyboard-arrow-return" size="1.5em" /> Volver</a
+    >
     <header class="page-header">
       <h1 class="page-title">Con<span class="pink">tacto</span></h1>
-      <p class="page-sub">¿Tenés un proyecto en mente? Conectemos y construyamos algo increíble.</p>
+      <p class="page-sub">
+        ¿Tenés un proyecto en mente? Escribime y construyamos algo increíble.
+      </p>
     </header>
 
     <div class="contact-wrap">
       <div class="contact-card">
         <h3>💌 Escribime</h3>
         <p>
-          Sin formularios ni intermediarios: respondo rápido por mail. Contame qué tenés en
-          mente y vemos cómo llevarlo a la web.
+          Elegí tu medio favorito y enviame un mensaje. Me encanta conocer gente
+          nueva y hablar sobre proyectos interesantes.
         </p>
         <div class="contact-links">
-          {channels.map((c) => (
-            <a href={c.href} target="_blank" rel="noopener">
-              <span>{c.icon}</span> {c.label}
-            </a>
-          ))}
+          {
+            channels.map((c) => (
+              <a href={c.href} target="_blank" rel="noopener">
+                <Icon name={c.icon} /> {c.label}
+              </a>
+            ))
+          }
         </div>
       </div>
       <div class="contact-card">
         <h3>🙌 ¿En qué puedo ayudar?</h3>
         <p>
-          Trabajo en sitios estáticos rápidos, rediseños de portfolios, landing pages y
-          micrositios. Si tu proyecto entra en ese mundo, seguro podemos colaborar.
+          Trabajo en aplicaciones web, landing pages y apps moviles
+          principalmente. Pero si tenés un proyecto en mente, no dudes en
+          escribirme y charlamos sobre cómo puedo ayudarte a llevarlo a cabo.
         </p>
       </div>
     </div>

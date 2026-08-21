@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
 
 const experience = (await getCollection("experience")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -9,36 +10,44 @@ const experience = (await getCollection("experience")).sort(
 
 <BaseLayout title="Experiencia — Julieta Wiesztort" position={3}>
   <div class="page">
-    <a href="/" class="back-link">← Volver</a>
+    <a href="/" class="back-link"
+      ><Icon name="streamline-freehand:keyboard-arrow-return" size="1.5em" /> Volver</a
+    >
     <header class="page-header">
       <h1 class="page-title">Experi<span class="pink">encia</span></h1>
-      <p class="page-sub">Mi recorrido profesional y los proyectos en los que trabajé.</p>
+      <p class="page-sub">
+        Mi recorrido profesional y los proyectos en los que trabajé.
+      </p>
     </header>
 
     <div class="grid-cards">
-      {experience.map((item) => (
-        <a class="item-card" href={`/experience/${item.id}/`}>
-          <div class="item-emoji">{item.data.emoji}</div>
-          <h3>{item.data.title}</h3>
-          <p>{item.data.description}</p>
-          <div class="item-meta">
-            <span class="date">
-              {item.data.initDate.toLocaleDateString("es-AR", {
-                year: "numeric",
-                month: "short",
-              })}{" "}
-              —{" "}
-              {item.data.endDate
-                ? item.data.endDate.toLocaleDateString("es-AR", {
-                    year: "numeric",
-                    month: "short",
-                  })
-                : "Presente"}
-            </span>
-            {item.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-          </div>
-        </a>
-      ))}
+      {
+        experience.map((item) => (
+          <a class="item-card" href={`/experience/${item.id}/`}>
+            <div class="item-emoji">{item.data.emoji}</div>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.description}</p>
+            <div class="item-meta">
+              <span class="date">
+                {item.data.initDate.toLocaleDateString("es-AR", {
+                  year: "numeric",
+                  month: "short",
+                })}{" "}
+                —{" "}
+                {item.data.endDate
+                  ? item.data.endDate.toLocaleDateString("es-AR", {
+                      year: "numeric",
+                      month: "short",
+                    })
+                  : "Presente"}
+              </span>
+              {item.data.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))
+      }
     </div>
   </div>
 </BaseLayout>
