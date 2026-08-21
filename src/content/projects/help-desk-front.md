@@ -4,7 +4,7 @@ description: "Consola operativa SaaS multi-tenant donde los agentes resuelven ti
 pubDate: 2026-07-20
 emoji: "🎛️"
 tags: ["Next.js", "TypeScript", "IA"]
-repo: "https://github.com/KaySoohyun/auto_help_desk-front"s
+repo: "https://github.com/KaySoohyun/auto_help_desk-front"
 ---
 
 # Auto Help Desk — Web
@@ -25,7 +25,6 @@ Frontend de la consola operativa de soporte SaaS multi-tenant donde los agentes 
 - Next.js 16 (App Router), React 19 y TypeScript estricto.
 - Tailwind CSS 4 + shadcn/ui, TanStack Query y Zustand.
 - Sesión con tokens en cookies HttpOnly y CSRF con double-submit.
-- BFF: el navegador nunca llama a FastAPI directamente, solo pasa por `/api/bff/*`.
 
 ## Resultado
 
