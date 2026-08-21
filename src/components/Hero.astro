@@ -1,21 +1,48 @@
 ---
-const { image = '/cat.png' } = Astro.props;
+import { Icon } from "astro-icon/components";
+const { image = "/cat.webp" } = Astro.props;
 ---
 
 <section class="hero" id="home">
   <div class="hero-text">
-    <span class="hello">Hola, soy 👋</span>
-    <h1 class="hero-name"><span class="pink">Julieta</span><br /><span class="dark">Wiesztort</span> <span style="color:#f7a8c4;">❀</span></h1>
+    <span class="hello">Hola! Soy </span>
+    <h1 class="hero-name">
+      <span class="pink">Julieta</span><br />
+      <span class="dark">Wiesztort </span>
+      <Icon name="streamline:flower" style="color:#f7a8c4;" />
+    </h1>
     <span class="tagline">Desarrollo • Creación • Solución de Problemas</span>
     <p class="desc">
-      Construyo sitios web modernos, responsivos y amigables para usuarios que ayudan a las marcas a crecer y hacer una diferencia.
+      Construyo aplicaciones web y móviles centradas en las personas. Combino
+      diseño inclusivo, accesibilidad y buenas prácticas de arquitectura para
+      crear software escalable.
     </p>
     <div class="hero-actions">
-      <a href="/experience" class="btn-primary">Ver Mi Trabajo →</a>
-      <a href="#" class="btn-outline">Descargar CV ⭳</a>
+      <a href="/experience" class="btn-primary"
+        >Ver Mi Trabajo <Icon
+          name="streamline-freehand:cursor-highlight-click-1"
+          size="2em"
+          color="white"
+        /></a
+      >
+      <a href="/Wiesztort%20Julieta%20CV.pdf" download class="btn-outline"
+        >Descargar CV <Icon
+          name="streamline-freehand:envelope-paper-document"
+          size="2em"
+          color="pink"
+        /></a
+      >
     </div>
   </div>
   <div class="hero-art">
     <img src={image} alt="A cute cat programming" />
   </div>
 </section>
+
+<!-- cursor-highlight-click-1 -->
+<!-- navigation-page-right -->
+<!-- programming-keyboard-type -->
+<!-- office-desk-1 -->
+<!-- office-work-wireless -->
+<!-- work-from-home-user-pet-cat -->
+<!-- keyboard-arrow-return -->

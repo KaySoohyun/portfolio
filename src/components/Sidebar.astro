@@ -1,13 +1,31 @@
 ---
+import { Icon } from "astro-icon/components";
+
 const links = [
-  { href: 'https://github.com/KaySoohyun', title: 'GitHub', icon: '🐙' },
-  { href: 'https://www.linkedin.com/in/julieta-raw', title: 'LinkedIn', icon: 'in' },
-  { href: 'mailto:julieta.raw@gmail.com', title: 'Email', icon: '✉️' },
+  {
+    href: "https://github.com/KaySoohyun",
+    title: "GitHub",
+    icon: "streamline-logos:github-logo-2-solid",
+  },
+  {
+    href: "https://www.linkedin.com/in/julieta-raw",
+    title: "LinkedIn",
+    icon: "streamline-logos:linkedin-logo-solid",
+  },
+  {
+    href: "mailto:julieta.raw@gmail.com",
+    title: "Email",
+    icon: "streamline-freehand:envelope-paper-document",
+  },
 ];
 ---
 
 <div class="sidebar">
-  {links.map((l) => (
-    <a href={l.href} title={l.title} target="_blank" rel="noopener">{l.icon}</a>
-  ))}
+  {
+    links.map((l) => (
+      <a href={l.href} title={l.title} target="_blank" rel="noopener">
+        <Icon name={l.icon} size="1.5em" />
+      </a>
+    ))
+  }
 </div>

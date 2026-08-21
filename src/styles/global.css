@@ -44,6 +44,10 @@ a {
   color: inherit;
 }
 
+[data-icon] {
+  vertical-align: -0.125em;
+}
+
 main {
   flex: 1;
   min-height: 0;
@@ -165,7 +169,7 @@ nav {
   color: #fff;
   padding: 12px 22px;
   border-radius: 30px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 14px;
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(236, 79, 130, 0.35);
@@ -204,11 +208,6 @@ nav {
   font-size: 18px;
   box-shadow: 0 6px 16px rgba(236, 79, 130, 0.15);
   transition: transform .2s, background .2s, color .2s;
-}
-
-.sidebar a:first-child {
-  background: var(--pink-strong);
-  color: #fff;
 }
 
 .sidebar a:hover {
@@ -374,9 +373,10 @@ nav {
   font-size: 22px;
 }
 
-.cards-dock .card h3 {
+.cards-dock .card .title {
   font-size: 14px;
   margin: 0;
+  font-weight: bold;
 }
 
 .cards-dock .card p {
@@ -437,7 +437,7 @@ nav {
   background: #f6e6f9;
 }
 
-.card h3 {
+.card .title {
   font-size: 17px;
   margin: 0 0 8px;
   color: var(--plum);
@@ -855,10 +855,6 @@ nav {
     width: 36px;
     height: 36px;
     font-size: 18px;
-  }
-
-  .cards-dock .card h3 {
-    font-size: 12px;
   }
 
   .sidebar {

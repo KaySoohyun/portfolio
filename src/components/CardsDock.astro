@@ -1,19 +1,50 @@
 ---
+import { Icon } from "astro-icon/components";
+
 const cards = [
-  { icon: '🙋‍♀️', iconClass: 'icon-1', title: 'Sobre Mí', href: '/about' },
-  { icon: '💻', iconClass: 'icon-2', title: 'Habilidades', href: '/skills' },
-  { icon: '🧑‍💻', iconClass: 'icon-3', title: 'Experiencia', href: '/experience' },
-  { icon: '💡', iconClass: 'icon-4', title: 'Proyectos', href: '/projects' },
-  { icon: '💌', iconClass: 'icon-5', title: 'Contacto', href: '/contact' },
+  {
+    icon: "programming-user-code",
+    iconClass: "icon-1",
+    title: "Sobre Mí",
+    href: "/about",
+  },
+  {
+    icon: "file-code-share-1",
+    iconClass: "icon-2",
+    title: "Habilidades",
+    href: "/skills",
+  },
+  {
+    icon: "job-briefcase-document",
+    iconClass: "icon-3",
+    title: "Experiencia",
+    href: "/experience",
+  },
+  {
+    icon: "creativity-idea-bulb",
+    iconClass: "icon-4",
+    title: "Proyectos",
+    href: "/projects",
+  },
+  {
+    icon: "envelope-letter-front",
+    iconClass: "icon-5",
+    title: "Contacto",
+    href: "/contact",
+  },
 ];
 ---
 
 <div class="cards-dock" transition:persist="cards">
-  {cards.map((c) => (
-    <a class="card" href={c.href}>
-      <div class={`card-icon ${c.iconClass}`}>{c.icon}</div>
-      <h3>{c.title}</h3>
-      <span class="card-arrow">⤷</span>
-    </a>
-  ))}
+  {
+    cards.map((c) => (
+      <a class="card" href={c.href}>
+        <div class={`card-icon ${c.iconClass}`}>
+          <Icon name={`streamline-freehand:${c.icon}`} size="2em" />
+        </div>
+        <span class="title">{c.title}</span>
+        <span class="card-arrow">⤷</span>
+      </a>
+    ))
+  }
 </div>

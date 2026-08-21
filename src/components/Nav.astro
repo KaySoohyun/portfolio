@@ -1,11 +1,22 @@
 ---
-const { title = 'Julieta Wiesztort' } = Astro.props;
+import { Icon } from "astro-icon/components";
+const { title = "Julieta Wiesztort" } = Astro.props;
 ---
 
 <nav>
   <a href="/" class="brand">
-    <div class="brand-badge">JW</div>
-    <div class="brand-name">{title} <span>♥</span></div>
+    <div class="brand-badge">
+      <Icon
+        name="streamline-freehand:home-chimney-2"
+        size="2em"
+        color="white"
+      />
+    </div>
+    <div class="brand-name">
+      {title}
+    </div>
   </a>
-  <a href="/contact" class="cta-btn">Escribime ➤</a>
+  <a href="/contact" class="cta-btn"
+    >Escribime <Icon name="streamline-freehand:send-email-fly" size="2em" /></a
+  >
 </nav>
