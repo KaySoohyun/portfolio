@@ -2,15 +2,15 @@
 title: "I/O FaMAF — Frontend & Mobile Developer"
 description: "Aplicación móvil en Flutter para el control de acceso institucional de la facultad."
 pubDate: 2020-01-01
-initDate: 2019-06-03
-endDate: 2019-12-03
+initDate: 2020-06-03
+endDate: 2020-12-03
 emoji: "🎓"
 tags: ["Flutter", "Dart", "Mobile"]
 ---
 
 # I/O FaMAF
 
-Frontend & Mobile Developer · 2019 – 2019
+Frontend & Mobile Developer · 2020 – 2020
 
 Desarrollé una aplicación móvil en **Flutter** para el control de acceso institucional de la FaMAF (UNC).
 
